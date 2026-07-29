@@ -61,3 +61,8 @@ drafts/
 __pycache__/
 *.pyc
 
+# 允許部署展示網頁與示範音檔
+!docs/index.html
+!docs/audio/*
+
+

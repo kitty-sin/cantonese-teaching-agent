@@ -400,7 +400,8 @@ class MaterialGenerator:
             style_run(r_text, "新細明體", 11, False)
             
             p_py = doc_student.add_paragraph()
-            r_py = p_py.add_run(f"   [{dia.get('tailo_diacritic')}]")
+            py_text = dia.get('jyutping') or dia.get('tailo_diacritic') or dia.get('tailo_numeric') or ""
+            r_py = p_py.add_run(f"   [{py_text}]")
             style_run(r_py, "Arial", 10, False, RGBColor(82, 100, 95))
             
             p_zh = doc_student.add_paragraph()

@@ -138,8 +138,11 @@ class TaigiTTS:
         tailo_diacritic：對應的臺羅調符式（KIP），voxcpm/ithuan provider 使用；
                          ithuan 缺臺羅時會自動以 Piauim 從漢字標音。
         """
-        os.makedirs(os.path.dirname(output_path), exist_ok=True)
+        if os.path.dirname(output_path):
+            os.makedirs(os.path.dirname(output_path), exist_ok=True)
 
+        if self.provider in ("edge_tts", "edge_tts_cantonese", "cantonese"):
+            return self._synthesize_edge_tts(text, output_path)
         if self.provider == "voxcpm":
             feed = self._voxcpm_feed_text(text, tailo_diacritic)
             ok = self.synthesize_voxcpm_batch([{"text": feed, "output": output_path}])
@@ -614,3 +617,33 @@ class TaigiTTS:
         except Exception as e:
             print(f"  [-] 建立 Dummy 佔位音訊檔失敗: {str(e)}")
             return False
+
+    def _synthesize_edge_tts(self, text: str, output_path: str, voice: Optional[str] = None) -> bool:
+        """
+        使用 Edge-TTS (廣東話) 合成語音。
+        預設語音：zh-HK-HiuMaanNeural (女聲)，亦支援 zh-HK-WanLungNeural (男聲)。
+        """
+        try:
+            import asyncio
+            import ssl
+            import edge_tts
+
+            voice = voice or self.tts_config.get("voice") or self.tts_config.get("cantonese_voice") or "zh-HK-HiuMaanNeural"
+            print(f"[*] 執行 Edge-TTS (廣東話, 語音: {voice}) 合成：「{text}」...")
+
+            # 繞過 SSL 證書校驗問題
+            ctx = ssl.create_default_context()
+            ctx.check_hostname = False
+            ctx.verify_mode = ssl.CERT_NONE
+            edge_tts.communicate._SSL_CTX = ctx
+
+            async def _run():
+                communicate = edge_tts.Communicate(text, voice)
+                await communicate.save(output_path)
+
+            asyncio.run(_run())
+            print(f"  [+] 成功合成廣東話語音至: {output_path}")
+            return True
+        except Exception as e:
+            print(f"  [-] Edge-TTS 廣東話合成異常: {str(e)}")
+            return self._synthesize_dummy(text, output_path)

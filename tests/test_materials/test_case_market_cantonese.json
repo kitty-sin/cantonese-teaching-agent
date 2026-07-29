@@ -1,0 +1,76 @@
+{
+  "title": "去街市買嘢",
+  "grade": "中學一年級",
+  "duration_minutes": 45,
+  "vocabulary": [
+    "街市",
+    "買嘢",
+    "幾多錢",
+    "唔該",
+    "多謝"
+  ],
+  "dialogues": [
+    {
+      "role": "阿偉",
+      "hanji": "阿嫲，我哋今日去唔去街市買嘢啊？",
+      "jyutping": "aa1 maa4, ngo5 dei6 gam1 jat6 heoi3 m4 heoi3 gaai1 si5 maai5 je5 aa3?",
+      "zh_tw": "奶奶，我們今天去不去菜市場買東西啊？"
+    },
+    {
+      "role": "阿嫲",
+      "hanji": "去啊，我哋去買啲魚仔、肉同埋菜，順便買你最鍾意食嘅麵包。",
+      "jyutping": "heoi3 aa3, ngo5 dei6 heoi3 maai5 di1 jyu2 zai2, juk6 tung4 maai4 coi3, seon6 bin6 maai5 nei5 zoei3 zung1 ji3 sik6 ge3 min6 baau1.",
+      "zh_tw": "去啊，我們去買些魚、肉和蔬菜，順便買你最喜歡吃的麵包。"
+    },
+    {
+      "role": "阿偉",
+      "hanji": "阿嫲，呢條魚一斤幾多錢啊？",
+      "jyutping": "aa1 maa4, nei1 tiu4 jyu2 jat1 gan1 gei2 do1 cin2 aa3?",
+      "zh_tw": "奶奶，這條魚一斤多少錢啊？"
+    },
+    {
+      "role": "阿嫲",
+      "hanji": "一斤兩百蚊，唔該老細。",
+      "jyutping": "jat1 gan1 loeng5 baak3 man1, m4 goi1 lou5 sai3.",
+      "zh_tw": "一斤兩百元，謝謝老闆。"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "question": "「街市」的粵拼 (Jyutping) 是什麼？",
+      "options": [
+        "gaai1 si5",
+        "sik6 faan6",
+        "maai5 je5",
+        "do1 ze6"
+      ],
+      "answer_index": 0,
+      "explanation": "「街市」指菜市場，粵拼讀作 gaai1 si5。"
+    },
+    {
+      "id": "q2",
+      "question": "對話中阿偉問阿嫲魚一斤多少錢，使用了哪一個廣東話詞彙？",
+      "options": [
+        "睇書 (tai2 syu1)",
+        "幾多錢 (gei2 do1 cin2)",
+        "多謝 (do1 ze6)",
+        "好食 (hou2 sik6)"
+      ],
+      "answer_index": 1,
+      "explanation": "「幾多錢」在廣東話中意思是「多少錢」，是用來詢問價格的常用表達。"
+    },
+    {
+      "id": "q3",
+      "question": "阿嫲說「一斤兩百蚊」，「蚊」在廣東話中代表什麼？",
+      "options": [
+        "重量單位",
+        "貨幣單位(元/塊)",
+        "長度單位",
+        "時間單位"
+      ],
+      "answer_index": 1,
+      "explanation": "「蚊」在廣東話口語中代表貨幣單位「元」。"
+    }
+  ]
+}
