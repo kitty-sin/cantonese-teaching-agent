@@ -131,28 +131,32 @@ class MaterialGenerator:
             )
         self._attach_official_generation_assets(enriched_data)
 
-        # 3. 產生台羅調符式。優先用意傳「漢字→台羅」權威標音（取代 LLM 可能不準的拼音），
-        #    意傳查不到才退回把 LLM 的數字調轉成調符式。
-        use_piauim = self.config.get("piauim", {}).get("provider", "ithuan") != "off"
-        if use_piauim:
-            print("[*] 以意傳標音由漢字重標台羅（取代 LLM 拼音）...")
-        else:
-            print("[*] 處理台羅拼音數值調至調符式之自動轉換...")
+        # 3. 以 pycantonese 粵拼引擎自動為廣東話漢字進行數字調粵拼標音 (Jyutping)
+        print("[*] 以 pycantonese 自動標音由廣東話漢字轉換粵拼 (Jyutping)...")
 
-        def _standardize_tailo(item):
+        def _standardize_jyutping(item):
+            if isinstance(item, str):
+                res = self.piauim.piau(item)
+                return {
+                    "hanji": item,
+                    "jyutping": res.get("jyutping", ""),
+                    "zh_tw": item
+                }
             hanji = item.get("hanji", "")
-            kip = self.piauim.kip(hanji) if (use_piauim and hanji) else None
-            if kip:
-                item["tailo_diacritic"] = kip
-                item["tailo_source"] = "ithuan"
-            elif item.get("tailo_numeric") and item.get("tailo_numeric") != "pending":
-                item["tailo_diacritic"] = convert_sentence_numeric_to_diacritic(item["tailo_numeric"])
-                item["tailo_source"] = "llm"
+            if hanji:
+                res = self.piauim.piau(hanji)
+                item["jyutping"] = res.get("jyutping", "")
+                item["hanlo"] = res.get("hanlo", "")
+                item["jyutping_source"] = "pycantonese"
+            return item
 
+        vocab_list = []
         for vocab in enriched_data.get("vocabulary", []):
-            _standardize_tailo(vocab)
+            vocab_list.append(_standardize_jyutping(vocab))
+        enriched_data["vocabulary"] = vocab_list
+
         for dia in enriched_data.get("dialogues", []):
-            _standardize_tailo(dia)
+            _standardize_jyutping(dia)
 
         # 3.1. 內容自動檢核（標記華語用字、漢字/臺羅音節不符等，供教師審核）
         content_warnings = check_lesson_content(enriched_data)

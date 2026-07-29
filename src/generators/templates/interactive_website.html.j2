@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{{ title }} - 臺語互動教材</title>
+  <title>{{ title }} - 廣東話互動教材</title>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -711,7 +711,7 @@
     <div class="hero-meta">
       <span class="tag">🏫 {{ grade }}</span>
       <span class="tag">⏱️ 課程長度：{{ duration_minutes }} 分鐘</span>
-      <span class="tag">🗣️ 語言系統：教育部臺灣台語羅馬字</span>
+      <span class="tag">🗣️ 語言系統：香港語言學學會粵語拼音方案 (Jyutping)</span>
     </div>
   </div>
 
@@ -741,7 +741,7 @@
                   </div>
                   {% if vocab.image_file %}<div class="vocab-img-container"><img src="{{ vocab.image_file }}" class="vocab-card-img" alt="{{ vocab.hanji }}"></div>{% endif %}
                   <div class="hanji-display">{{ vocab.hanji }}</div>
-                  <div class="tailo-display">{{ vocab.tailo_diacritic }}</div>
+                  <div class="tailo-display">{{ vocab.jyutping or vocab.tailo_diacritic }}</div>
                   <div class="hint-text">點擊翻面看翻譯</div>
                 </div>
                 <!-- 反面 -->
