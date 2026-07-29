@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-Hant-TW">
+<html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{{ lesson_title }}｜台語遊戲大廳</title>
+<title>{{ lesson_title }}｜廣東話遊戲大廳</title>
 <style>
 :root{--paper:#FAF7EE;--ink:#1A1A1A;--teal:#0E7C7B;--coral:#E36414;--gold:#C8941F;}
 *{margin:0;padding:0;box-sizing:border-box;}
@@ -29,7 +29,7 @@ footer{margin-top:auto;padding-top:40px;color:#999;font-size:.8em;text-align:cen
 </head>
 <body>
 <header>
-  <h1>{{ lesson_title }}<small>台語互動遊戲　·　{{ n_vocab }} 個詞彙</small></h1>
+  <h1>{{ lesson_title }}<small>廣東話互動遊戲　·　{{ n_vocab }} 個詞彙</small></h1>
   {% if grade %}<span class="grade">{{ grade }}</span>{% endif %}
 </header>
 <div class="cards">
@@ -37,14 +37,14 @@ footer{margin-top:auto;padding-top:40px;color:#999;font-size:.8em;text-align:cen
   <a class="card" href="{{ g.page }}">
     <div class="ic">{{ g.icon }}</div>
     <b>{{ g.title }}</b>
-    <i>{{ g.tailo }}</i>
+    <i>{{ g.jyutping or g.tailo }}</i>
     <p>{{ g.desc }}</p>
   </a>
   {% endfor %}
 </div>
 <footer>
-  發音皆為預生成台語音檔（教育部官方音檔／意傳媠聲）<br>
-  離線可玩　·　taigi-teaching-agent
+  發音皆為 Edge-TTS 標準廣東話語音<br>
+  離線可玩　·　cantonese-teaching-agent
 </footer>
 </body>
 </html>

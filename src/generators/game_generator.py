@@ -1,11 +1,9 @@
-# 台語互動遊戲網站生成器 (game_generator.py)
+# 廣東話/粵語互動遊戲網站生成器 (game_generator.py)
 #
-# 以「固定模板 × 內容替換」產出離線可玩的台語遊戲網頁：
+# 以「固定模板 × 內容替換」產出離線可玩的粵語遊戲網頁：
 # 讀取教材產出資料夾（lesson_structure.json ＋ audio/ ＋ images/），
 # 將音檔轉 mp3（含 loudnorm 響度調和），渲染 games/ 底下的遊戲頁與大廳。
 #
-# M1 模板：match（拖拉配對）、listen（聽音揀圖）。
-# 語音一律用預生成音檔（教育部官方音／意傳媠聲），禁用瀏覽器 TTS（專案規範）。
 import argparse
 import json
 import os
@@ -23,10 +21,10 @@ from jinja2 import Environment, FileSystemLoader
 TEMPLATE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "templates", "games")
 
 GAME_META = {
-    "match": {"title": "拖拉配對", "tailo": "Thua-lâi phòe-tùi", "desc": "共漢字卡拖去對的臺羅遐", "icon": "🧩"},
-    "listen": {"title": "聽音配對", "tailo": "Thiann im phòe-tùi", "desc": "揤喇叭聽聲，共圖卡拖去對的聲遐", "icon": "👂"},
-    "memory": {"title": "翻牌記持", "tailo": "Píng pâi kì-tî", "desc": "翻兩張，揣出字佮聲的配對", "icon": "🃏"},
-    "builder": {"title": "組句練習", "tailo": "Tsoo kù liān-si̍p", "desc": "共詞塊排做著的句", "icon": "🧱"},
+    "match": {"title": "拖拉配對", "jyutping": "to1 laa1 pui3 deoi3", "desc": "將漢字卡拖到對應嘅粵拼位置", "icon": "🧩"},
+    "listen": {"title": "聽音配對", "jyutping": "teng1 jam1 pui3 deoi3", "desc": "按喇叭聽發音，將圖卡拖到正確語音", "icon": "👂"},
+    "memory": {"title": "翻牌記憶", "jyutping": "faan1 paai4 gei3 ji3", "desc": "翻開兩張卡牌，配對漢字與粵語發音", "icon": "🃏"},
+    "builder": {"title": "組句練習", "jyutping": "zou1 geoi3 lin6 zaap6", "desc": "將詞塊排列成正確嘅廣東話句子", "icon": "🧱"},
 }
 
 _CJK = lambda s: any("一" <= c <= "鿿" for c in s)
@@ -37,7 +35,7 @@ class GameGenerator:
         self.env = Environment(loader=FileSystemLoader(TEMPLATE_DIR))
 
     def _convert_audio(self, src: str, dst: str) -> bool:
-        """wav → 64kbps mp3，並做 loudnorm 響度調和（官方音檔與意傳音量差異大）。"""
+        """wav → 64kbps mp3，並做 loudnorm 響度調和。"""
         r = subprocess.run(
             ["ffmpeg", "-y", "-i", src,
              "-af", "loudnorm=I=-18:TP=-2:LRA=11",
@@ -46,11 +44,11 @@ class GameGenerator:
         return r.returncode == 0 and os.path.exists(dst) and os.path.getsize(dst) > 0
 
     def _collect_vocab(self, lesson: Dict[str, Any], lesson_dir: str, out_dir: str) -> List[Dict[str, str]]:
-        """整理遊戲可用詞彙：需有漢字＋臺羅＋存在的音檔；音檔轉 mp3、插圖複製進遊戲包。"""
+        """整理遊戲可用詞彙：需有漢字＋粵拼＋存在的音檔；音檔轉 mp3、插圖複製進遊戲包。"""
         items = []
         for v in lesson.get("vocabulary", []):
             hanji = v.get("hanji", "")
-            tailo = v.get("tailo_diacritic", "")
+            tailo = v.get("jyutping") or v.get("tailo_diacritic", "")
             audio_rel = v.get("audio_file", "")
             src_audio = os.path.join(lesson_dir, audio_rel) if audio_rel else ""
             if not (hanji and tailo and src_audio and os.path.exists(src_audio)):

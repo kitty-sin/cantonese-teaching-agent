@@ -316,7 +316,7 @@ class MaterialGenerator:
         doc_student = Document()
         title_p = doc_student.add_paragraph()
         title_p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        run = title_p.add_run(f"臺語學習講義：{data.get('title')}")
+        run = title_p.add_run(f"粵語學習講義：{data.get('title')}")
         style_run(run, "微軟正黑體", 18, True, RGBColor(11, 60, 48))
         
         meta_p = doc_student.add_paragraph()
@@ -341,8 +341,8 @@ class MaterialGenerator:
         table = doc_student.add_table(rows=1, cols=5)
         hdr_cells = table.rows[0].cells
         hdr_cells[0].text = '圖示'
-        hdr_cells[1].text = '臺語漢字'
-        hdr_cells[2].text = '教育部臺羅拼音'
+        hdr_cells[1].text = '廣東話漢字'
+        hdr_cells[2].text = '香港語言學學會粵拼 (Jyutping)'
         hdr_cells[3].text = '華語翻譯'
         hdr_cells[4].text = '手寫練習 (漢字與拼音)'
         
@@ -513,7 +513,7 @@ class MaterialGenerator:
             )
 
         exam = Document()
-        add_header(exam, f"臺語單元考卷：{data.get('title', '')}")
+        add_header(exam, f"廣東話單元考卷：{data.get('title', '')}")
         exam.add_paragraph("一、選擇題").runs[0].bold = True
         for idx, question in enumerate(data.get("questions", []), start=1):
             p = exam.add_paragraph()
@@ -543,7 +543,7 @@ class MaterialGenerator:
         for idx, vocab in enumerate(data.get("vocabulary", [])[:5], start=1):
             p = exam.add_paragraph()
             style_run(
-                p.add_run(f"{idx}. {vocab.get('zh_tw', '')}：臺語漢字 ____________，臺羅 ____________"),
+                p.add_run(f"{idx}. {vocab.get('zh_tw', '')}：廣東話漢字 ____________，粵拼 ____________"),
                 "新細明體",
                 10,
                 False,
@@ -554,7 +554,7 @@ class MaterialGenerator:
         print(f"  [+] 已產生學生考卷 Word: {exam_path}")
 
         answer_key = Document()
-        add_header(answer_key, f"臺語單元考卷解答：{data.get('title', '')}")
+        add_header(answer_key, f"廣東話單元考卷解答：{data.get('title', '')}")
         answer_key.add_paragraph("一、選擇題解答").runs[0].bold = True
         for idx, question in enumerate(data.get("questions", []), start=1):
             options = question.get("options", []) or []
@@ -734,7 +734,7 @@ class MaterialGenerator:
         # 封面
         slide = prs.slides.add_slide(prs.slide_layouts[6])
         set_bg(slide, theme["cream"])
-        add_textbox(slide, 0.8, 1.35, 11.8, 0.8, data.get("title", "臺語教學簡報"), 34, True, theme["green"])
+        add_textbox(slide, 0.8, 1.35, 11.8, 0.8, data.get("title", "廣東話教學簡報"), 34, True, theme["green"])
         add_textbox(
             slide,
             0.85,
@@ -746,7 +746,7 @@ class MaterialGenerator:
             False,
             theme["gold"],
         )
-        add_textbox(slide, 0.85, 5.9, 11.5, 0.35, "依據官方教材索引與 108 課綱輔助生成，教師審核後使用。", 13, False, theme["muted"])
+        add_textbox(slide, 0.85, 5.9, 11.5, 0.35, "依據香港教育局 (EDB) 廣東話課程指引輔助生成，教師審核後使用。", 13, False, theme["muted"])
 
         # 學習目標
         slide = prs.slides.add_slide(prs.slide_layouts[6])
@@ -757,7 +757,7 @@ class MaterialGenerator:
         goal_lines.extend(curriculum.get("learning_performance", [])[:3])
         goal_lines.extend(curriculum.get("learning_content", [])[:3])
         if not goal_lines:
-            goal_lines = ["能理解本單元核心詞彙。", "能在情境中聽辨並使用臺語句型。", "能完成課堂互動測驗。"]
+            goal_lines = ["能理解本單元廣東話核心詞彙與粵拼。", "能在情境中聽辨並使用廣東話句型。", "能完成課堂互動測驗。"]
         add_bullets(slide, 0.9, 1.65, 11.5, 4.8, goal_lines[:6], 18)
 
         # 詞彙
@@ -867,11 +867,11 @@ class MaterialGenerator:
 
     def _generate_review_report(self, data: Dict[str, Any], output_dir: str):
         report_lines = [
-            f"# 臺語教師教學審核報告：{data.get('title')}",
+            f"# 廣東話教師教學審核報告：{data.get('title')}",
             f"產出日期: {datetime.now().strftime('%Y-%m-%d')}",
             "",
             "## 1. 課綱與教材檢核狀態",
-            "本教材已串接 108 課綱與 seed 詞庫做字元比對，檢核結果如下：",
+            "本教材已串接香港教育局 (EDB) 廣東話課程指引與 seed 詞庫做字元比對，檢核結果如下：",
             ""
         ]
         

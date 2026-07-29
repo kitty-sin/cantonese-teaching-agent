@@ -17,7 +17,7 @@ class TaigiRetriever:
             database_dir = os.path.abspath(os.path.join(current_dir, "..", "..", "knowledge"))
             
         self.vocab_path = os.path.join(database_dir, "dictionaries", "vocabulary_db.json")
-        self.syllabus_path = os.path.join(database_dir, "curriculum", "syllabus_108.json")
+        self.syllabus_path = os.path.join(database_dir, "curriculum", "syllabus_cantonese.json")
         project_root = os.path.abspath(os.path.join(database_dir, ".."))
         self.official_materials_index_path = os.path.join(
             project_root, "data", "official_materials", "analysis", "pdf_text_index.json"

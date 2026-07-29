@@ -154,13 +154,13 @@ class TaigiOutlineGenerator:
         #         參考詞彙與課綱上下文
         ref_text = ""
         if vocab_ref:
-            ref_text += f"參考詞彙庫已收錄台語詞: {', '.join(vocab_ref)}\n"
+            ref_text += f"參考詞彙庫已收錄廣東話詞: {', '.join(vocab_ref)}\n"
         if syllabus_ref:
             ref_text += f"參考108課綱指標:\n" + "\n".join(syllabus_ref) + "\n"
         if official_ref:
             ref_text += f"已下載官方教材參考片段:\n" + "\n".join(official_ref) + "\n"
 
-        system_instruction = f"""你是一位專業的臺灣台語教師，為 {grade} 學生設計一份台語教材大綱 JSON。
+        system_instruction = f"""你是一位專業的香港廣東話/粵語教師，為 {grade} 學生設計一份廣東話教材大綱 JSON。
 
 輸出必須是合法 JSON，不含 Markdown 標記或對話文字。
 
@@ -169,13 +169,13 @@ JSON Schema：
   "title": "單元標題",
   "grade": "{grade}",
   "duration_minutes": {duration},
-  "vocabulary": ["台語漢字詞1", "台語漢字詞2", "台語漢字詞3"],
+  "vocabulary": ["廣東話漢字詞1", "廣東話漢字詞2", "廣東話漢字詞3"],
   "dialogues": [
     {{
       "role": "角色名（如：阿偉）",
-      "hanji": "台語漢字對話句",
-      "tailo_numeric": "台羅數字調拼音",
-      "zh_tw": "華語翻譯"
+      "hanji": "廣東話漢字對話句（使用 我哋、佢哋、街市、買嘢、唔該、多謝 等道地用語）",
+      "jyutping": "香港語言學學會粵拼 (Jyutping)，例如 gam1 jat6 heoi3 gaai1 si5 maai5 je5",
+      "zh_tw": "華語/普通話對照翻譯"
     }}
   ],
   "questions": [
@@ -189,21 +189,15 @@ JSON Schema：
   ]
 }}
 
-⚠️ 台羅數字調拼音規範（嚴格遵守）：
-- 聲調只能用 1,2,3,4,5,7,8（沒有 6,9,0）
-- 音節格式：聲母+韻母+數字聲調，例：tsiah8, png7, a1, be2, tshai3, lai5
-- 多音節用 - 連接：tsiah8-png7, a1-ma2, tshai3-tshi7-a2
-- 聲母清單：p, ph, m, b, t, th, n, l, k, kh, ng, g, h, ts, tsh, s, j
-- 韻母例：a, e, i, o, oo, u, ai, au, ia, iu, ua, ue, ui, iau, uai, am, an, ang, eng, ian, iang, iong, im, in, ing, om, ong, un, uan
-- ❌ 嚴禁使用普通話拼音（qiao, lun, ni, san, yu 等）
-- ❌ 嚴禁使用簡體字或中國用語
-- ❌ 嚴禁所有選項內容完全相同
+⚠️ 粵拼 (Jyutping) 數字調規範：
+- 聲調標示 1 到 6（例：gam1, jat6, tin1, hei3, zan1, hai6, hou2）
+- 嚴禁使用非廣東話詞彙（如「咱」、「今仔日」、「菜市仔」）
+- 嚴禁使用簡體字
 
 規範：
-1. vocabulary 提供 3-5 個教育部推薦台語漢字詞
-2. dialogues 提供 3-4 句自然台語情境對話
+1. vocabulary 提供 3-5 個香港教育局常用廣東話詞彙
+2. dialogues 提供 3-4 句自然地道廣東話情境對話
 3. questions 提供 3 題，每題 4 個不同選項
-4. grade 必須是繁體中文（如「國中七年級」非「七年级」）
 
 {ref_text}
 """
