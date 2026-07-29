@@ -1,4 +1,4 @@
-# 臺語教材生成器主程式 (material_generator.py)
+# 粵語 (廣東話) 教材生成器主程式 (material_generator.py)
 import os
 import sys
 import json
@@ -13,8 +13,7 @@ from utils import safe_print, resolve_output_base_dir
 print = safe_print
 
 from rag.retriever import TaigiRetriever
-from tailo.validator import convert_sentence_numeric_to_diacritic
-from tailo.piauim import Piauim
+from jyutping.piau import JyutpingPiau
 from tts.generator import TaigiTTS
 from generators.image_generator import FreeImageGenerator
 from agent.content_checker import check_lesson_content
@@ -25,7 +24,8 @@ class MaterialGenerator:
         self.config = self._load_config(config_path)
         self.retriever = TaigiRetriever()
         self.tts = TaigiTTS(config_path)
-        self.piauim = Piauim(self.config)
+        self.tts.provider = "edge_tts"
+        self.piauim = JyutpingPiau(self.config)
 
     def _load_config(self, filepath: str) -> Dict[str, Any]:
         if os.path.exists(filepath):
@@ -444,7 +444,7 @@ class MaterialGenerator:
         doc_teacher = Document()
         title_p = doc_teacher.add_paragraph()
         title_p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        run = title_p.add_run(f"臺語學習講義 (教師解答指導版)：{data.get('title')}")
+        run = title_p.add_run(f"粵語學習講義 (教師解答指導版)：{data.get('title')}")
         style_run(run, "微軟正黑體", 18, True, RGBColor(184, 134, 11))
         
         h1 = doc_teacher.add_paragraph()
